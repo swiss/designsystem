@@ -23,11 +23,20 @@
 }
 
 /* Cards have a white background, so keep their text dark */
-.bg--secondary-900 :is(.card, .notification),
-.bg--secondary-800 :is(.card, .notification),
-.bg--secondary-700 :is(.card, .notification),
-.bg--secondary-600 :is(.card, .notification),
-.bg--secondary-500 :is(.card, .notification) {
+.bg--secondary-900 .card,
+.bg--secondary-800 .card,
+.bg--secondary-700 .card,
+.bg--secondary-600 .card,
+.bg--secondary-500 .card {
+  @apply text-gray-800;
+}
+
+/* The hint notification has no text color of its own, so keep it dark */
+.bg--secondary-900 .notification--hint,
+.bg--secondary-800 .notification--hint,
+.bg--secondary-700 .notification--hint,
+.bg--secondary-600 .notification--hint,
+.bg--secondary-500 .notification--hint {
   @apply text-gray-800;
 }
 
