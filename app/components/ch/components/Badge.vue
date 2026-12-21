@@ -1,17 +1,28 @@
 <template>
   <component
-    :is="clickable ? 'button' : 'div'"
+    :is="isClickable ? 'button' : 'div'"
     :class="classes"
     @click="
       () => {
-        if (clickable && !disabled) badgeClicked()
+        if (isClickable && !disabled) badgeClicked()
       }
     "
   >
     <SvgIcon v-if="iconLeft" :icon="iconLeft" class="badge__icon-left" />
     <span class="badge__text">{{ label }}</span>
+    <button
+      v-if="removable"
+      type="button"
+      class="badge__remove"
+      :aria-label="removeText"
+      :title="removeText"
+      :disabled="disabled"
+      @click="badgeRemoved()"
+    >
+      <SvgIcon icon="Cancel" class="badge__icon icon--Cancel" />
+    </button>
     <SvgIcon
-      v-if="icon"
+      v-else-if="icon"
       :icon="icon"
       :class="`icon--${icon}`"
       class="badge__icon"
@@ -75,14 +86,30 @@ const props = defineProps({
     type: Boolean,
     default: () => false,
   },
+  removable: {
+    type: Boolean,
+    default: () => false,
+  },
+  removeLabel: {
+    type: String,
+    default: () => undefined,
+  },
+  badgeRemoved: {
+    type: Function as PropType<() => void>,
+    default: () => () => {},
+  },
 })
+
+const isClickable = computed(() => props.clickable && !props.removable)
+
+const removeText = computed(() => props.removeLabel || `Remove ${props.label}`)
 
 const classes = computed(() => {
   let base = 'badge '
   if (props.color) base += `badge--${props.color} `
   if (props.size) base += `badge--${props.size} `
-  if (props.icon) base += `badge--icon `
-  if (props.clickable && !props.disabled) base += `badge--clickable`
+  if (props.icon || props.removable) base += `badge--icon `
+  if (isClickable.value && !props.disabled) base += `badge--clickable`
   if (props.disabled) base += ` badge--disabled`
   return base
 })
