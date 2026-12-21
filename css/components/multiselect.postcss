@@ -98,7 +98,8 @@
 }
 
 .v-select .vs__deselect {
-  @apply block w-5 h-full text-right hover:text-red-600;
+  @apply flex items-center justify-end h-full hover:text-red-600;
+  @apply w-[max(1.5rem,24px)] min-h-[max(1.5rem,24px)];
 }
 
 .v-select.vs--multiple .vs__selected-options:has(.vs__selected) {

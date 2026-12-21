@@ -96,6 +96,29 @@
   @apply stroke-current;
 }
 
+/* REMOVE BUTTON */
+.badge__remove {
+  --badge-remove-size: max(1.5rem, 24px);
+  @apply inline-flex shrink-0 items-center justify-center;
+  @apply p-0 border-0 bg-transparent text-current cursor-pointer;
+  @apply hover:text-red-600;
+  width: var(--badge-remove-size);
+  height: var(--badge-remove-size);
+  font-size: inherit;
+  line-height: 1;
+  margin-block: calc((1.5em - var(--badge-remove-size)) / 2);
+  margin-inline: calc(1.15em - var(--badge-remove-size) / 2)
+    calc(0.35em - var(--badge-remove-size) / 2);
+}
+
+.badge__remove:disabled {
+  @apply cursor-default hover:text-current;
+}
+
+.badge__remove .badge__icon {
+  @apply static h-[1.5em] w-[1.5em];
+}
+
 .badge--clickable {
   @apply cursor-pointer;
 }
