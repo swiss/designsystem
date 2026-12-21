@@ -17,11 +17,11 @@ Delivering HTML structures, CSS assets and design elements to build frontends fo
 $ npm install
 ```
 
-Adapt your Node version to `^20.17.0`, for example using `nvm`:
+Use the Node version of `.nvmrc` (`26.15.1`), for example with `nvm`:
 
 ```bash
-# Choose the right Node version
-$ nvm use 20.17
+# Choose the Node version of .nvmrc
+$ nvm use
 ```
 
 ## Run Storybook
